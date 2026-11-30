@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import SeoHead from '../../Components/SeoHead.vue';
 import PublicationSpread from '../../Components/PublicationSpread.vue';
 import CreativeFlipbook from '../../Components/CreativeFlipbook.vue';
+import GitHubActivityCalendar from '../../Components/GitHubActivityCalendar.vue';
 import { gmailComposeUrl } from '../../Support/gmail.js';
 import { optimizedLogo } from '../../Support/optimizedLogos.js';
 
@@ -51,16 +52,6 @@ function submitInquiry() {
             }
         },
     });
-}
-
-const githubWeeks = computed(() => (props.githubActivity?.weeks || []).map((week, index, weeks) => {
-    const month = week.start_date?.slice(0, 7);
-    const showMonth = month && (index === 0 || month !== weeks[index - 1].start_date?.slice(0, 7));
-    return { ...week, monthLabel: showMonth ? new Date(`${week.start_date}T00:00:00Z`).toLocaleString('en', { month: 'short', timeZone: 'UTC' }) : '' };
-}));
-function githubDayLabel(day) {
-    const date = new Date(`${day.date}T00:00:00Z`).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' });
-    return `${date}: ${day.level === 0 ? 'no contributions' : `contribution activity level ${day.level} of 4`}`;
 }
 
 const experienceGroups = computed(() => props.workExperiences.reduce((groups, experience) => {
@@ -1173,16 +1164,7 @@ onBeforeUnmount(() => {
 
             <section id="github-activity" class="section-container" aria-labelledby="github-activity-heading">
                 <div class="github-heading"><div><h2 id="github-activity-heading">GitHub activity.</h2><p>Public contributions over time.</p></div><a v-if="githubProfileUrl" :href="githubProfileUrl" class="text-link" target="_blank" rel="noopener noreferrer"><span class="profile-link-logo" :style="{ maskImage: `url(${getIconifyLogoUrl('GitHub')})` }" aria-hidden="true"></span>View GitHub profile <ArrowUpRight :size="16" aria-hidden="true" /></a></div>
-                <template v-if="githubActivity && githubActivity.source !== 'empty' && githubWeeks.length">
-                    <p class="github-summary"><strong v-if="githubActivity.total !== null && githubActivity.total !== undefined">{{ githubActivity.total.toLocaleString() }} contributions</strong><span v-else>Contribution activity</span><span v-if="githubActivity.source === 'snapshot'"> · Historical snapshot</span></p>
-                    <div class="github-scroll" tabindex="0" aria-label="GitHub contribution calendar; scroll horizontally to see all dates">
-                        <div class="github-calendar" aria-label="Daily GitHub contribution activity">
-                            <div v-for="week in githubWeeks" :key="week.start_date" class="github-week"><span class="github-month" aria-hidden="true">{{ week.monthLabel }}</span><span v-for="day in week.days" :key="day.date" class="github-day" :class="`github-level-${day.level}`" :style="{ gridRow: new Date(`${day.date}T00:00:00Z`).getUTCDay() + 2 }" role="img" :aria-label="githubDayLabel(day)" :title="githubDayLabel(day)"></span></div>
-                        </div>
-                    </div>
-                    <div class="github-legend" aria-hidden="true"><span>Less</span><i v-for="level in 5" :key="level" class="github-day" :class="`github-level-${level - 1}`"></i><span>More</span></div>
-                </template>
-                <p v-else class="github-unavailable">GitHub activity is currently unavailable.</p>
+                <GitHubActivityCalendar :activity="githubActivity" />
             </section>
 
             <section id="experience" class="section-container" aria-labelledby="experience-heading">
@@ -1413,19 +1395,7 @@ h1 { font-size: clamp(48px, 5.7vw, 76px); font-weight: 400; line-height: 1.04; l
 #credentials.section-container { padding-top: clamp(16px, 2vw, 24px); }
 #github-activity.section-container { padding-block: 48px; }
 .github-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-.github-heading p, .github-summary, .github-unavailable { color: var(--profile-500); margin-top: 12px; }
-.github-summary { margin-top: 28px; }
-.github-summary strong { color: var(--profile-ink); font-weight: 600; }
-.github-scroll { margin-top: 20px; overflow-x: auto; padding: 4px 0 12px; }
-.github-scroll:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
-.github-calendar { display: flex; gap: 4px; width: max-content; }
-.github-week { display: grid; grid-template-rows: 20px repeat(7, 12px); grid-template-columns: 12px; gap: 4px; }
-.github-month { font-size: 11px; color: var(--profile-500); white-space: nowrap; }
-.github-day { display: block; width: 12px; height: 12px; border-radius: 2px; background: #dce5df; }
-.github-level-1 { background: #9be9a8; } .github-level-2 { background: #40c463; } .github-level-3 { background: #30a14e; } .github-level-4 { background: #216e39; }
-:global([data-theme='dark'] .github-level-0) { background: #26332b; }
-.github-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; color: var(--profile-500); font-size: 12px; }
-.github-legend span:first-child { margin-right: 4px; } .github-legend span:last-child { margin-left: 4px; }
+.github-heading p { color: var(--profile-500); margin-top: 12px; }
 #designs.section-container { padding-top: 0; }
 .anchor-alias { scroll-margin-top: 106px; }
 .section-header { margin-bottom: 40px; max-width: 760px; }
