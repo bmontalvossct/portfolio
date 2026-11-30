@@ -1,61 +1,124 @@
+# Crawl guidance only; authentication and application rules control access.
+# Public search, user-requested fetches, and existing training permissions remain allowed.
+
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: OAI-AdsBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: Claude-User
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin
 Disallow: /up
+Disallow: /viewer-presence
+Disallow: /visitor-connection
+Disallow: /media/thumbnail
+Disallow: /guestbook
+Disallow: /inquiry
 
 Sitemap: https://brittmontalvo.dev/sitemap.xml

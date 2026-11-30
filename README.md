@@ -9,7 +9,9 @@
 
 ## Runtime and dependency maintenance
 
-Use PHP 8.5.12 or a newer 8.5 patch release (`~8.5.12` in Composer), and Node.js 22.12 or newer. The production Docker image pins PHP 8.5.12 by digest. PHP 8.5 includes DOM and OPcache; the image checks required extensions after installing the remaining extensions.
+Use [PHP 8.5.13](https://www.php.net/releases/8_5_13.php) or a newer 8.5 patch release (`~8.5.13` in Composer), and Node.js 22.12 or newer. The production Docker image pins PHP 8.5.13 by digest. PHP 8.5 includes DOM and OPcache; the image checks required extensions after installing the remaining extensions.
+
+On Windows/WAMP, verify `php -v` before running Composer or Artisan: an older PHP executable on `PATH` does not satisfy this project. Use a compatible PHP executable explicitly or configure the local runtime separately; updating these repository files does not switch WAMP's Apache PHP module. A portable CLI runtime needs the required extensions enabled, including `curl`, `fileinfo`, `intl`, `mbstring`, `openssl`, `pdo_sqlite`, and `zip`; verify the complete set with `composer check-platform-reqs`.
 
 Install dependencies with `composer install` and `npm ci`. npm lifecycle scripts are disabled in `.npmrc`; explicit commands such as `npm run build` still work.
 
@@ -76,6 +78,16 @@ GitHub contributions remain live cached data, and private inquiries are processe
 
 Laravel declares a GitHub contribution refresh hourly at minute 20. This is a schedule declaration, not evidence that a worker is running. If scheduled refresh is desired, configure the hosting scheduler to invoke Laravel's `schedule:run` each minute. Docker startup does not start the scheduler or queue workers.
 
+
+## Search and AI discovery
+
+Public discovery uses [`public/robots.txt`](public/robots.txt), the canonical XML sitemap at `/sitemap.xml`, server-rendered metadata and JSON-LD, and a plain-text public portfolio guide at `/llms.txt`. The sitemap lists the four public pages; `/designs` redirects to the homepage section and is not a separate canonical page. The agent guide summarizes versioned public content and links to project and publication sources without exporting private records.
+
+Set `SEO_CANONICAL_URL` to the public HTTPS origin (`https://brittmontalvo.dev` for this deployment). Keep the absolute `Sitemap:` URL in [`public/robots.txt`](public/robots.txt) aligned with it. Canonical URLs come from configuration rather than the incoming request host. Sitemap modification dates are omitted because database or deployment timestamps do not reliably describe versioned content changes.
+
+The crawler policy allows public search and AI access, including `OAI-SearchBot`; existing training-crawler permissions remain allowed. Search and training are independent policies, as explained in the [official OpenAI crawler documentation](https://developers.openai.com/api/docs/bots). Utility and administration paths are excluded from crawling; these directives do not replace authentication or other access controls. The agent guide is supplementary: it does not guarantee indexing, ranking, citations, or ChatGPT recommendations. The Vue page body still requires JavaScript; metadata and the agent guide are available without it.
+
+After deployment, check that `/robots.txt`, `/sitemap.xml`, and `/llms.txt` return HTTP 200 with the expected content, that sitemap URLs and images resolve, and that the hosting firewall/CDN permits legitimate crawler requests. Submit the sitemap through the site's verified Google Search Console and Bing Webmaster Tools accounts when available. Repository tests cannot prove crawler acceptance or indexing.
 
 ## About Laravel
 

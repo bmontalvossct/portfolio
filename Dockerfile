@@ -14,9 +14,9 @@ COPY vite.config.js ./
 RUN npm run build
 
 
-FROM php:8.5.12-apache-bookworm@sha256:5e4418695f9b13b75edefaff547125bf6be267e865931731bdd5946461505736 AS php-base
+FROM php:8.5.13-apache-bookworm@sha256:d957bad3ee176f590dd7585c24cbd995e1635d203225d82d0cace11422793e34 AS php-base
 
-RUN php -r 'printf("Verified PHP runtime: %s\n", PHP_VERSION); exit(PHP_VERSION_ID >= 80512 ? 0 : 1);' \
+RUN php -r 'printf("Verified PHP runtime: %s\n", PHP_VERSION); exit(PHP_VERSION_ID >= 80513 ? 0 : 1);' \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         libicu-dev \

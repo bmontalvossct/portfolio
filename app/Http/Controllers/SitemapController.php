@@ -71,9 +71,7 @@ class SitemapController extends Controller
     private function localImages(Collection $items, string $baseUrl): array
     {
         return $items
-            ->filter(fn (array $item): bool => is_string($item['url'])
-                && str_starts_with($item['url'], '/')
-                && ! str_starts_with($item['url'], '//'))
+            ->filter(fn (array $item): bool => $this->isPublicImage($item['url']))
             ->map(fn (array $item): array => [
                 'loc' => $baseUrl.$item['url'],
                 'title' => $item['title'],
@@ -81,5 +79,23 @@ class SitemapController extends Controller
             ->unique('loc')
             ->values()
             ->all();
+    }
+
+    private function isPublicImage(?string $url): bool
+    {
+        // Only bundled public artwork belongs in the sitemap; never advertise
+        // storage documents, thumbnail proxies, or request-supplied URLs.
+        if (! is_string($url)
+            || preg_match('~\A/(images/|creative-assets/|repository-media/portfolio/(?:profile|projects|publications)/)[a-zA-Z0-9_./-]+\.(?:avif|gif|jpe?g|png|svg|webp)\z~i', $url, $matches) !== 1
+            || preg_match('~(?:^|/)\.{1,2}(?:/|$)~', $url) === 1) {
+            return false;
+        }
+
+        $publicRoot = str_replace('\\', '/', (string) realpath(public_path()));
+        $file = realpath(public_path(ltrim($url, '/')));
+
+        return $file !== false
+            && is_file($file)
+            && str_starts_with(str_replace('\\', '/', $file), $publicRoot.'/'.$matches[1]);
     }
 }

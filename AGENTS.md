@@ -2,7 +2,7 @@
 
 ## Project context
 
-This is Britt Montalvo's Laravel 13 / PHP 8.3+ portfolio, with Vue 3, Inertia 3, Vite, custom CSS, GSAP, and a local SQLite database. Confirm current dependencies in [composer.json](./composer.json) and [package.json](./package.json) before making version-sensitive decisions.
+This is Britt Montalvo's Laravel 13 / PHP 8.5.13+ (8.5 line) portfolio, with Vue 3, Inertia 3, Vite, custom CSS, GSAP, and a local SQLite database. Confirm current dependencies in [composer.json](./composer.json) and [package.json](./package.json) before making version-sensitive decisions.
 
 Use [CODEBASE_AND_AI_PLUGINS.md](./CODEBASE_AND_AI_PLUGINS.md) for architecture, [PERSON_PROFILE.md](./PERSON_PROFILE.md) for sourced professional content, and [DESIGN.md](./DESIGN.md) for the existing visual direction. The documents are dated references; current source and database records may differ.
 
