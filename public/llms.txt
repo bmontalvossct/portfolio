@@ -1,0 +1,48 @@
+# Britt Kristoff B. Montalvo, MSIT
+
+> Specializing in full-stack web development, cybersecurity, network infrastructure, AI-powered solutions, data analytics, and workflow automation. Helping businesses, educational institutions, and organizations build secure, scalable, and user-friendly digital solutions that streamline operations, improve efficiency, and support digital transformation.
+
+This guide summarizes the public portfolio snapshot shipped with this site. Use the linked sources for context and current details. Acceptance or approval for publication does not establish publication or indexing.
+
+Skills: Cybersecurity, Vulnerability Assessment, Systems analysis, Data management, Electronic medical records, Technical support, Network administration, MikroTik consulting, Research and reporting, Laravel and PHP, Vue.js & Inertia.js, Adobe Creative Suite.
+
+## Canonical pages
+- [Portfolio](https://brittmontalvo.dev/)
+- [Services](https://brittmontalvo.dev/services)
+- [Creative portfolio](https://brittmontalvo.dev/#designs)
+- [Professional badges](https://brittmontalvo.dev/badges)
+- [Certificates and continuing education](https://brittmontalvo.dev/certifications)
+- [XML sitemap](https://brittmontalvo.dev/sitemap.xml)
+
+## Services
+- [Digital Transformation & IT Consulting](https://brittmontalvo.dev/services#digital-transformation-consulting): Helping organizations modernize operations through technology planning, systems analysis, workflow improvement, and practical digital transformation strategies.
+- [Custom Web & Information Systems](https://brittmontalvo.dev/services#web-systems): Designing and developing responsive websites, information systems, administrative dashboards, and database-driven applications that simplify workflows and improve organizational efficiency.
+- [Data Analytics, Dashboards & Decision Support](https://brittmontalvo.dev/services#data-analytics): Helping organizations organize, analyze, and visualize data through interactive dashboards, automated reporting, statistical analysis, and forecasting models.
+- [Health Information Systems & EMR Enablement](https://brittmontalvo.dev/services#health-information-systems): Providing technical support for electronic medical record systems, health information workflows, reporting, data quality, and digital health implementation informed by health-sector experience.
+- [AI, Automation & Responsible AI Enablement](https://brittmontalvo.dev/services#ai-automation): Helping teams implement practical automation, connect applications, and explore AI-powered solutions for document processing, knowledge management, reporting, and operational workflows.
+- [Cybersecurity Assessment & Network Consulting](https://brittmontalvo.dev/services#network-consulting): Providing network consulting, MikroTik configuration, security assessments, firewall optimization, and infrastructure planning to improve network performance, reliability, and security.
+- [Digital Publications & Visual Communication](https://brittmontalvo.dev/services#digital-publications): Creating professional digital magazines, e-books, reports, presentations, marketing graphics, and branded materials that make information attractive, clear, and engaging.
+- [Digital Marketing, CRM & E-commerce Support](https://brittmontalvo.dev/services#digital-operations): Helping businesses organize customer information, manage digital content, set up marketing workflows, and maintain online stores using practical digital tools.
+- [Speaking, Workshops & Technical Training](https://brittmontalvo.dev/services#speaking-training): Delivering customized training, workshops, and technical presentations that help students, professionals, and organizations build confidence and practical technology skills.
+
+## Selected projects
+- [Governed MCH Forecasting and Risk Prediction DSS](https://brittmontalvo.dev/#work): A working decision-support system for provincial maternal and child health planning. It governs per-series model selection across ARIMA, Holt-Winters ETS, Prophet, and baseline methods, pairs forecast intervals with underperformance risk... [Source repository](https://github.com/bmontalvossct/Forecasting-and-Risk-Prediction).
+- [ClassCheck](https://brittmontalvo.dev/#work): A full-stack open-source classroom management, real-time attendance tracking, interactive seating layout designer, recitation scoring, and weighted gradebook reporting system. [Project](https://classcheck.brittmontalvo.dev). [Source repository](https://github.com/bmontalvossct/classcheck).
+- [SDN Electronic Medical Records Dashboard](https://brittmontalvo.dev/#work): An interactive health informatics dashboard for monitoring Surigao del Norte facilities, electronic medical record status, patient activity, accreditation, training schedules, and trained personnel. [Project](https://app.powerbi.com/view?r=eyJrIjoiMDBmNTFkOTYtMGQ1ZC00MTUzLWIxMmEtMzgwMTUwMmE5ODUzIiwidCI6IjE5NWQzN2JlLTllMGEtNDIwNS1hZGY0LWEyNTk5ZTllMWNjYSIsImMiOjEwfQ%3D%3D&pageName=ReportSection).
+- [Surigao del Norte State University Public Website](https://brittmontalvo.dev/#work): A responsive public university portal developed with the SNSU KMIC Office to bring academics, admissions, research, news, events, procurement, careers, library services, and institutional information into one accessible experience. [Project](https://gamma.snsu.edu.ph).
+- [Amplifier publication & design system](https://brittmontalvo.dev/#work): A publication and design asset management web system built using CodeIgniter PHP framework, MySQL database, and Bootstrap styling. [Source repository](https://github.com/kristoffmontalvo218/Amplifier-repo).
+- [Health information systems implementation](https://brittmontalvo.dev/#work): Implementation, training, monitoring, and technical support for electronic medical record systems used by health facilities.
+
+## Research and publications
+- [Forecasting Child Immunization Coverage and Predicting Underperformance Risk Using a Hybrid Time-Series Framework: Evidence from FHSIS Data](https://brittmontalvo.dev/#publications): Portfolio status / issue: Accepted by IDAP (International Data & Analytics Proceedings). Final publication date is not recorded in this snapshot. [Source](https://ieeexplore.ieee.org/document/11727904).
+- [A Hybrid Time-Series Forecasting and Underperformance Risk Prediction System for Child Immunization Coverage in Surigao del Norte, Philippines: Evidence from FHSIS Quarterly Data](https://brittmontalvo.dev/#publications): Portfolio status / issue: Approved for Scopus publication. Final publication date is not recorded in this snapshot.
+- [SURe-Health: PDOHO-SDN Official Publication](https://brittmontalvo.dev/#publications): Portfolio status / issue: Issue 01, Volume 1 (January-September 2024). [Source](https://online.fliphtml5.com/utpit/pzyy/).
+
+## External profiles
+- [Credly](https://www.credly.com/users/brittm)
+- [GitHub](https://github.com/bmontalvossct)
+- [LinkedIn](https://www.linkedin.com/in/britt-kristoff-montalvo/)
+
+## Contact and attribution
+- [Contact and engagement](https://brittmontalvo.dev/#contact): Engagements are scoped to the client need and desired outcome. Use the Services page to request a quote. Email: inquiries@brittmontalvo.dev. Location: Surigao del Norte, Philippines.
+- [Primary source](https://brittmontalvo.dev/): Preferred name: Britt Kristoff B. Montalvo, MSIT. Use the canonical pages above when citing this portfolio.

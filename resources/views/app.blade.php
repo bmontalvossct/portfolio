@@ -8,7 +8,9 @@
         <link rel="icon" href="/profile-icon.svg" type="image/svg+xml" sizes="any">
         @php($seo = data_get($page ?? [], 'props.seo'))
         @if (request()->is('/') && data_get($page ?? [], 'component') === 'Profile/Show')
-        <link rel="preload" as="image" href="{{ data_get($page, 'props.profile.avatar_url') ?: '/images/profile-white-outfit.webp' }}" fetchpriority="high">
+        @php($portraitImages = json_decode(file_get_contents(resource_path('data/portrait-images.json')), true, 512, JSON_THROW_ON_ERROR))
+        @php($heroPortrait = data_get($page, 'props.profile.avatar_url') ?: $portraitImages['src'])
+        <link rel="preload" as="image" href="{{ $heroPortrait }}" @if ($heroPortrait === $portraitImages['src']) imagesrcset="{{ $portraitImages['srcset'] }}" imagesizes="{{ $portraitImages['sizes'] }}" @endif fetchpriority="high">
         @endif
 
         @if ($seo)

@@ -15,6 +15,11 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    <Files "llms.txt">
+        Header set Content-Type "text/plain; charset=UTF-8"
+        Header set Cache-Control "public, max-age=3600"
+        Header set X-Content-Type-Options "nosniff"
+    </Files>
     <FilesMatch "\.(?:avif|css|gif|jpe?g|js|mjs|mp4|pdf|png|svg|webm|webp|woff2?)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>

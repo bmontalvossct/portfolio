@@ -2,6 +2,18 @@
     "/repository-media/portfolio/organizations/snsu.png": {
         "variants": [
             {
+                "src": "/images/optimized-logos/snsu-48x48.webp",
+                "width": 48,
+                "height": 48,
+                "projectOnly": true
+            },
+            {
+                "src": "/images/optimized-logos/snsu-96x96.webp",
+                "width": 96,
+                "height": 96,
+                "projectOnly": true
+            },
+            {
                 "src": "/images/optimized-logos/snsu-128x128.webp",
                 "width": 128,
                 "height": 128
@@ -10,6 +22,18 @@
     },
     "/repository-media/portfolio/organizations/department-of-health.png": {
         "variants": [
+            {
+                "src": "/images/optimized-logos/department-of-health-48x48.webp",
+                "width": 48,
+                "height": 48,
+                "projectOnly": true
+            },
+            {
+                "src": "/images/optimized-logos/department-of-health-96x96.webp",
+                "width": 96,
+                "height": 96,
+                "projectOnly": true
+            },
             {
                 "src": "/images/optimized-logos/department-of-health-128x128.webp",
                 "width": 128,

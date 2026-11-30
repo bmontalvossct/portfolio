@@ -8,7 +8,8 @@ import PublicationSpread from '../../Components/PublicationSpread.vue';
 import CreativeFlipbook from '../../Components/CreativeFlipbook.vue';
 import GitHubActivityCalendar from '../../Components/GitHubActivityCalendar.vue';
 import { gmailComposeUrl } from '../../Support/gmail.js';
-import { optimizedLogo } from '../../Support/optimizedLogos.js';
+import { optimizedLogo, optimizedProjectLogo } from '../../Support/optimizedLogos.js';
+import portraitImages from '../../../data/portrait-images.json';
 
 const props = defineProps({
     seo: { type: Object, required: true },
@@ -625,6 +626,9 @@ const heroPortraitSrc = computed(() => {
         ? (props.profile.dark_avatar_url || props.profile.avatar_url || '/images/profile-white-outfit.webp')
         : (props.profile.avatar_url || '/images/profile-white-outfit.webp');
 });
+const heroPortraitResponsive = computed(() => heroPortraitSrc.value === portraitImages.src
+    ? { srcset: portraitImages.srcset, sizes: portraitImages.sizes }
+    : {});
 
 const toolCategoryDefinitions = [
     { key: 'backend', label: 'Backend', icon: Database },
@@ -918,7 +922,6 @@ onMounted(() => {
     if (!reducedMotionQuery.matches) {
         introContext = gsap.context(() => {
             gsap.from('.hero-intro', { y: 12, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all' });
-            gsap.from('.hero-portrait', { y: 18, opacity: 0, duration: 0.6, delay: 0.08, ease: 'power2.out', clearProps: 'all' });
         }, pageRoot.value);
     }
 });
@@ -991,7 +994,7 @@ onBeforeUnmount(() => {
                     </div>
                 </div>
                 <figure ref="portraitStage" class="hero-portrait">
-                    <img :src="heroPortraitSrc" :alt="profile.display_name" width="640" height="720" fetchpriority="high">
+                    <img :src="heroPortraitSrc" v-bind="heroPortraitResponsive" :alt="profile.display_name" width="640" height="720" fetchpriority="high">
                     <video ref="portraitForward" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === 1 }" :src="portraitForwardSource" muted playsinline preload="none" aria-hidden="true" @ended="pausePortrait" @error="portraitError"></video>
                     <video ref="portraitReverse" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === -1 }" :src="portraitReverseSource" muted playsinline preload="none" aria-hidden="true" @ended="pausePortrait" @error="portraitError"></video>
                 </figure>
@@ -1024,7 +1027,7 @@ onBeforeUnmount(() => {
                     <button v-for="project in filteredProjects" :key="project.id" type="button" class="project-index-entry" @click="openProject(project)">
                         <span class="project-index-heading">
                             <span class="project-title-line">
-                                <span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedLogo(projectMarkUrl(project), 56)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span>
+                                <span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedProjectLogo(projectMarkUrl(project))" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span>
                                 <span class="project-title-content"><span class="project-index-meta"><span v-if="project.category">{{ project.category }}</span><span v-if="project.year">{{ project.year }}</span></span><strong>{{ project.title }}</strong></span>
                             </span>
                         </span>
@@ -1036,7 +1039,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div v-else class="projects-grid">
                     <button v-for="project in filteredProjects" :key="project.id" type="button" class="project-card" @click="openProject(project)">
-                        <div class="project-copy"><div class="project-title-line"><span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedLogo(projectMarkUrl(project), 56)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span><div class="project-title-content"><span class="content-category">{{ project.category }}</span><h3>{{ project.title }}</h3></div></div><p>{{ project.summary }}</p><span class="text-link">Project details <ArrowUpRight :size="16" aria-hidden="true" /></span></div>
+                        <div class="project-copy"><div class="project-title-line"><span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedProjectLogo(projectMarkUrl(project))" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span><div class="project-title-content"><span class="content-category">{{ project.category }}</span><h3>{{ project.title }}</h3></div></div><p>{{ project.summary }}</p><span class="text-link">Project details <ArrowUpRight :size="16" aria-hidden="true" /></span></div>
                     </button>
                 </div>
                 <p v-if="!filteredProjects.length" class="empty-state">No projects in this category yet. Choose another category to keep exploring.</p>

@@ -1,0 +1,5 @@
+{
+    "src": "/images/profile-white-outfit.webp",
+    "srcset": "/images/profile-white-outfit-360.webp 360w, /images/profile-white-outfit-512.webp 512w, /images/profile-white-outfit-720.webp 720w, /images/profile-white-outfit.webp 1080w",
+    "sizes": "(max-width: 600px) calc(100vw - 48px), (max-width: 700px) calc(100vw - 72px), (max-width: 850px) calc(47.1698vw - 50.9434px), (max-width: 1100px) calc(44.3396vw - 31.9245px), (max-width: 1240px) calc(43.8679vw - 42.1132px), 502px"
+}
