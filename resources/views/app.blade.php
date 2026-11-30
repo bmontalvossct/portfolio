@@ -5,8 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="color-scheme" content="light dark">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+        <link rel="icon" href="/profile-icon.svg" type="image/svg+xml" sizes="any">
         @php($seo = data_get($page ?? [], 'props.seo'))
+        @if (request()->is('/') && data_get($page ?? [], 'component') === 'Profile/Show')
+        <link rel="preload" as="image" href="{{ data_get($page, 'props.profile.avatar_url') ?: '/images/profile-avatar.jpg' }}" fetchpriority="high">
+        @endif
 
         @if ($seo)
         <title data-inertia="">{{ $seo['title'] }}</title>

@@ -7,6 +7,7 @@ import SeoHead from '../../Components/SeoHead.vue';
 import PublicationSpread from '../../Components/PublicationSpread.vue';
 import CreativeFlipbook from '../../Components/CreativeFlipbook.vue';
 import { gmailComposeUrl } from '../../Support/gmail.js';
+import { optimizedLogo } from '../../Support/optimizedLogos.js';
 
 const props = defineProps({
     seo: { type: Object, required: true },
@@ -150,6 +151,8 @@ const portraitForward = ref(null);
 const portraitReverse = ref(null);
 const profilePortraitForwardUrl = '/repository-media/portfolio/Videos/Profile%20Video.mp4';
 const profilePortraitReverseUrl = '/repository-media/portfolio/profile/portrait-reversed.mp4';
+const portraitForwardSource = ref();
+const portraitReverseSource = ref();
 const portraitDirection = ref(1);
 const portraitHasFrame = ref(false);
 const portraitAvailable = ref(true);
@@ -398,12 +401,19 @@ function pausePortrait() {
 
 async function playPortraitTransition(direction) {
     pausePortrait();
+    portraitHasFrame.value = false;
     if (reducedMotion.value || !portraitVisible.value || document.hidden || !portraitAvailable.value) return;
+    const token = ++portraitPlayToken;
+    const source = direction === 1 ? portraitForwardSource : portraitReverseSource;
+    const firstPlay = !source.value;
+    source.value = direction === 1 ? profilePortraitForwardUrl : profilePortraitReverseUrl;
+    await nextTick();
+    if (token !== portraitPlayToken) return;
     const video = direction === 1 ? portraitForward.value : portraitReverse.value;
     if (!video) return;
-    video.currentTime = 0;
-    const token = ++portraitPlayToken;
     try {
+        if (firstPlay) video.load();
+        video.currentTime = 0;
         await video.play();
         if (token !== portraitPlayToken) { video.pause(); return; }
         portraitDirection.value = direction;
@@ -786,6 +796,14 @@ function applyTheme() {
     document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light';
 }
 
+function onSystemThemeChange() {
+    if (theme.value === 'system') {
+        pausePortrait();
+        portraitHasFrame.value = false;
+    }
+    applyTheme();
+}
+
 function setTheme(value) {
     const changed = (value === 'dark') !== isDark.value;
     theme.value = value;
@@ -870,7 +888,10 @@ function onMotionChange() {
         clearInterval(connectionTimer);
         connectionText.value = connectionResult.value;
     }
-    if (reducedMotion.value) pausePortrait();
+    if (reducedMotion.value) {
+        pausePortrait();
+        portraitHasFrame.value = false;
+    }
 }
 
 onMounted(() => {
@@ -878,7 +899,7 @@ onMounted(() => {
     systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
     reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     reducedMotion.value = reducedMotionQuery.matches;
-    systemThemeQuery.addEventListener('change', applyTheme);
+    systemThemeQuery.addEventListener('change', onSystemThemeChange);
     reducedMotionQuery.addEventListener('change', onMotionChange);
     document.addEventListener('keydown', onKeydown);
     document.addEventListener('visibilitychange', handlePortraitVisibility);
@@ -935,7 +956,7 @@ onBeforeUnmount(() => {
     carouselObserver?.disconnect();
     sectionObserver?.disconnect();
     document.removeEventListener('visibilitychange', handlePortraitVisibility);
-    systemThemeQuery?.removeEventListener('change', applyTheme);
+    systemThemeQuery?.removeEventListener('change', onSystemThemeChange);
     reducedMotionQuery?.removeEventListener('change', onMotionChange);
     document.removeEventListener('keydown', onKeydown);
     if (dialogOpen.value) document.body.style.overflow = previousOverflow;
@@ -980,8 +1001,8 @@ onBeforeUnmount(() => {
                 </div>
                 <figure ref="portraitStage" class="hero-portrait">
                     <img :src="heroPortraitSrc" :alt="profile.display_name" width="640" height="720" fetchpriority="high">
-                    <video ref="portraitForward" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === 1 }" :src="profilePortraitForwardUrl" muted playsinline preload="metadata" aria-hidden="true" @loadeddata="portraitHasFrame = true" @ended="pausePortrait" @error="portraitError"></video>
-                    <video ref="portraitReverse" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === -1 }" :src="profilePortraitReverseUrl" muted playsinline preload="metadata" aria-hidden="true" @ended="pausePortrait" @error="portraitError"></video>
+                    <video ref="portraitForward" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === 1 }" :src="portraitForwardSource" muted playsinline preload="none" aria-hidden="true" @ended="pausePortrait" @error="portraitError"></video>
+                    <video ref="portraitReverse" class="portrait-video" :class="{ 'is-active': portraitHasFrame && portraitDirection === -1 }" :src="portraitReverseSource" muted playsinline preload="none" aria-hidden="true" @ended="pausePortrait" @error="portraitError"></video>
                 </figure>
             </section>
 
@@ -993,7 +1014,7 @@ onBeforeUnmount(() => {
                     <div class="recognition-track" :class="{ 'is-moving': achievements.length > 1 }">
                         <div v-for="copy in (achievements.length > 1 ? 2 : 1)" :key="copy" class="recognition-group" :aria-hidden="copy === 2 ? 'true' : undefined">
                             <component :is="recognitionPreviewUrl(achievement) ? 'button' : recognitionUrl(achievement) ? 'a' : 'article'" v-for="achievement in achievements" :key="achievement.id" class="achievement-item" :class="{ 'achievement-preview': recognitionPreviewUrl(achievement) }" :type="recognitionPreviewUrl(achievement) ? 'button' : undefined" :href="!recognitionPreviewUrl(achievement) ? recognitionUrl(achievement) || undefined : undefined" :target="!recognitionPreviewUrl(achievement) && recognitionUrl(achievement) ? '_blank' : undefined" :rel="!recognitionPreviewUrl(achievement) && recognitionUrl(achievement) ? 'noopener noreferrer' : undefined" :aria-label="recognitionPreviewUrl(achievement) ? 'View ' + achievement.title + ' certificate' : undefined" :tabindex="copy === 2 && (recognitionPreviewUrl(achievement) || recognitionUrl(achievement)) ? -1 : undefined" @click="recognitionPreviewUrl(achievement) && openRecognition(achievement, copy)">
-                                <img v-if="achievementLogoUrl(achievement)" :src="achievementLogoUrl(achievement)" :alt="achievement.issuer || achievement.title" loading="lazy" class="achievement-logo" :class="{ 'achievement-programme-logo': recognitionPreviewUrl(achievement) }" @error="$event.target.style.display = 'none'">
+                                <img v-if="achievementLogoUrl(achievement)" v-bind="optimizedLogo(achievementLogoUrl(achievement), recognitionPreviewUrl(achievement) ? 160 : 80, 80)" :alt="achievement.issuer || achievement.title" loading="lazy" class="achievement-logo" :class="{ 'achievement-programme-logo': recognitionPreviewUrl(achievement) }" @error="$event.target.style.display = 'none'">
                                 <Award v-else :size="32" aria-hidden="true" />
                                 <span class="achievement-copy"><strong>{{ achievement.title }}</strong><span>{{ achievement.issuer }}</span></span>
                                 <ArrowUpRight v-if="!recognitionPreviewUrl(achievement) && recognitionUrl(achievement)" :size="16" class="recognition-arrow" aria-hidden="true" />
@@ -1012,7 +1033,7 @@ onBeforeUnmount(() => {
                     <button v-for="project in filteredProjects" :key="project.id" type="button" class="project-index-entry" @click="openProject(project)">
                         <span class="project-index-heading">
                             <span class="project-title-line">
-                                <span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" :src="projectMarkUrl(project)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span>
+                                <span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedLogo(projectMarkUrl(project), 56)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span>
                                 <span class="project-title-content"><span class="project-index-meta"><span v-if="project.category">{{ project.category }}</span><span v-if="project.year">{{ project.year }}</span></span><strong>{{ project.title }}</strong></span>
                             </span>
                         </span>
@@ -1024,7 +1045,7 @@ onBeforeUnmount(() => {
                 </div>
                 <div v-else class="projects-grid">
                     <button v-for="project in filteredProjects" :key="project.id" type="button" class="project-card" @click="openProject(project)">
-                        <div class="project-copy"><div class="project-title-line"><span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" :src="projectMarkUrl(project)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span><div class="project-title-content"><span class="content-category">{{ project.category }}</span><h3>{{ project.title }}</h3></div></div><p>{{ project.summary }}</p><span class="text-link">Project details <ArrowUpRight :size="16" aria-hidden="true" /></span></div>
+                        <div class="project-copy"><div class="project-title-line"><span class="project-mark" :class="{ 'project-mark--white': isAmplifierProject(project) }" aria-hidden="true"><img v-if="projectMarkUrl(project) && !failedProjectMarks.has(project.id)" v-bind="optimizedLogo(projectMarkUrl(project), 56)" :class="{ 'is-loaded': loadedProjectMarks.has(project.id) }" alt="" loading="lazy" @load="loadedProjectMarks.add(project.id)" @error="failedProjectMarks.add(project.id)"><span v-if="!loadedProjectMarks.has(project.id) || failedProjectMarks.has(project.id)">{{ projectInitials(project.title) }}</span></span><div class="project-title-content"><span class="content-category">{{ project.category }}</span><h3>{{ project.title }}</h3></div></div><p>{{ project.summary }}</p><span class="text-link">Project details <ArrowUpRight :size="16" aria-hidden="true" /></span></div>
                     </button>
                 </div>
                 <p v-if="!filteredProjects.length" class="empty-state">No projects in this category yet. Choose another category to keep exploring.</p>
@@ -1061,7 +1082,7 @@ onBeforeUnmount(() => {
                         <Code2 :size="32" aria-hidden="true" /><h3>Web &amp; information systems</h3>
                         <div class="connection-copy">
                             <p :class="{ 'connection-copy-hidden': webOpen }" :aria-hidden="webOpen">Develop scalable, user-centered web applications and information systems using Laravel, Vue, and Inertia, transforming complex business processes into efficient, accessible digital solutions.</p>
-                            <div v-if="webOpen" id="web-preview" class="web-technologies"><p>Languages and technologies I work with:</p><ul aria-label="Development languages and technologies"><li v-for="technology in webTechnologies.slice(0, webVisibleCount)" :key="technology"><img :src="getIconifyLogoUrl(technology)" alt="" width="24" height="24"><span>{{ technology }}</span></li></ul></div><span v-else id="web-preview" hidden></span>
+                            <div v-if="webOpen" id="web-preview" class="web-technologies"><p>Languages and technologies I work with:</p><ul aria-label="Development languages and technologies"><li v-for="technology in webTechnologies.slice(0, webVisibleCount)" :key="technology"><img v-if="getIconifyLogoUrl(technology)" :src="getIconifyLogoUrl(technology)" alt="" width="24" height="24"><span>{{ technology }}</span></li></ul></div><span v-else id="web-preview" hidden></span>
                         </div>
                         <Link href="/services#web-systems" class="text-link">Web systems <ArrowUpRight :size="16" aria-hidden="true" /></Link>
                         <button type="button" class="connection-toggle" :aria-expanded="webOpen" aria-controls="web-preview" @click="toggleWeb">{{ webPinned ? 'Hide technologies' : 'Explore technologies' }}</button>
@@ -1095,7 +1116,7 @@ onBeforeUnmount(() => {
                     </article>
                     <article class="service-item" @pointerenter="(event) => event.pointerType === 'mouse' && scheduleExtra('ai')" @pointerleave="hideExtra('ai', $event)" @focusin="scheduleExtra('ai')" @focusout="hideExtra('ai', $event)">
                         <Bot :size="32" aria-hidden="true" /><h3>AI &amp; workflow automation</h3>
-                        <div class="connection-copy"><p :class="{ 'connection-copy-hidden': extraOpen.ai }" :aria-hidden="extraOpen.ai">Streamline operations through AI-powered solutions, intelligent workflow automation, and integrated systems using tools such as n8n and local AI models, reducing repetitive tasks while maintaining human oversight.</p><div v-if="extraOpen.ai" id="ai-preview" class="web-technologies"><p>AI and automation tools I work with:</p><ul :aria-label="`AI and automation tools: ${automationTools.join(', ')}`"><li v-for="tool in automationTools.slice(0, extraVisible.ai)" :key="tool" aria-hidden="true"><img :src="getIconifyLogoUrl(tool)" alt="" width="24" height="24" @error="(event) => event.target.style.visibility = 'hidden'"><span>{{ tool }}</span></li></ul></div><span v-else id="ai-preview" hidden></span></div>
+                        <div class="connection-copy"><p :class="{ 'connection-copy-hidden': extraOpen.ai }" :aria-hidden="extraOpen.ai">Streamline operations through AI-powered solutions, intelligent workflow automation, and integrated systems using tools such as n8n and local AI models, reducing repetitive tasks while maintaining human oversight.</p><div v-if="extraOpen.ai" id="ai-preview" class="web-technologies"><p>AI and automation tools I work with:</p><ul :aria-label="`AI and automation tools: ${automationTools.join(', ')}`"><li v-for="tool in automationTools.slice(0, extraVisible.ai)" :key="tool" aria-hidden="true"><img v-if="getIconifyLogoUrl(tool)" :src="getIconifyLogoUrl(tool)" alt="" width="24" height="24" @error="(event) => event.target.style.visibility = 'hidden'"><span>{{ tool }}</span></li></ul></div><span v-else id="ai-preview" hidden></span></div>
                         <Link href="/services#ai-automation" class="text-link">AI &amp; automation <ArrowUpRight :size="16" aria-hidden="true" /></Link><button type="button" class="connection-toggle" :aria-expanded="extraOpen.ai" aria-controls="ai-preview" @click="toggleExtra('ai')">{{ extraPinned.ai ? 'Hide automation details' : 'Explore automation services' }}</button>
                     </article>
                 </div>
@@ -1172,13 +1193,13 @@ onBeforeUnmount(() => {
                         <h3 id="work-experience-heading" class="column-heading">Work experience</h3>
                         <div v-for="group in experienceGroups" :key="group.id" class="employer-group" :class="{ 'employer-group--progression': group.roles.length > 1 }">
                             <div v-if="group.roles.length > 1" class="employer-heading">
-                                <img v-if="group.logoUrl" :src="group.logoUrl" alt="" class="organization-logo" width="40" height="40" loading="lazy" @error="$event.target.style.display = 'none'">
+                                <img v-if="group.logoUrl" v-bind="optimizedLogo(group.logoUrl, 40)" alt="" class="organization-logo" loading="lazy" @error="$event.target.style.display = 'none'">
                                 <BriefcaseBusiness v-else-if="isFreelanceExperience(group.roles[0])" class="organization-logo" :size="40" :stroke-width="1.5" aria-hidden="true" />
                                 <h4>{{ group.organization }}</h4>
                             </div>
                             <article v-for="experience in group.roles" :key="experience.id" class="career-role">
                                 <div class="career-heading">
-                                    <img v-if="group.roles.length === 1 && experience.logo_url" :src="experience.logo_url" alt="" class="organization-logo" width="40" height="40" loading="lazy" @error="$event.target.style.display = 'none'">
+                                    <img v-if="group.roles.length === 1 && experience.logo_url" v-bind="optimizedLogo(experience.logo_url, 40)" alt="" class="organization-logo" loading="lazy" @error="$event.target.style.display = 'none'">
                                     <BriefcaseBusiness v-else-if="group.roles.length === 1 && isFreelanceExperience(experience)" class="organization-logo" :size="40" :stroke-width="1.5" aria-hidden="true" />
                                     <div class="career-identity">
                                         <component :is="group.roles.length > 1 ? 'h5' : 'h4'" class="role-title">{{ experience.position }}</component>
@@ -1194,7 +1215,7 @@ onBeforeUnmount(() => {
                     <div class="education-column" aria-labelledby="education-heading">
                         <h3 id="education-heading" class="column-heading">Education</h3>
                         <article v-for="item in education" :key="item.id" class="education-entry">
-                            <img v-if="item.logo_url" :src="item.logo_url" alt="" class="organization-logo" width="200" loading="lazy" @error="$event.target.style.display = 'none'">
+                            <img v-if="item.logo_url" v-bind="optimizedLogo(item.logo_url, 200, 100)" alt="" class="organization-logo" loading="lazy" @error="$event.target.style.display = 'none'">
                             <div class="education-identity">
                                 <h4>{{ item.program }}</h4>
                                 <p class="education-institution">{{ item.institution }}</p>

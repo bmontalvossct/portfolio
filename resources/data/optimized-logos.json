@@ -1,0 +1,102 @@
+{
+    "/repository-media/portfolio/organizations/snsu.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/snsu-128x128.webp",
+                "width": 128,
+                "height": 128
+            }
+        ]
+    },
+    "/repository-media/portfolio/organizations/department-of-health.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/department-of-health-128x128.webp",
+                "width": 128,
+                "height": 128
+            }
+        ]
+    },
+    "/repository-media/portfolio/organizations/university-of-san-carlos.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/university-of-san-carlos-128x128.webp",
+                "width": 128,
+                "height": 33
+            },
+            {
+                "src": "/images/optimized-logos/university-of-san-carlos-400x200.webp",
+                "width": 400,
+                "height": 103
+            }
+        ]
+    },
+    "/repository-media/portfolio/organizations/civil-service-commission.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/civil-service-commission-160x160.webp",
+                "width": 160,
+                "height": 28
+            }
+        ]
+    },
+    "/repository-media/portfolio/organizations/caraga-state-university.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/caraga-state-university-128x128.webp",
+                "width": 128,
+                "height": 59
+            },
+            {
+                "src": "/images/optimized-logos/caraga-state-university-400x200.webp",
+                "width": 400,
+                "height": 185
+            }
+        ]
+    },
+    "/repository-media/portfolio/organizations/cebupot.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/cebupot-128x128.webp",
+                "width": 128,
+                "height": 44
+            }
+        ]
+    },
+    "/images/projects/classcheck-logo.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/classcheck-logo-128x128.webp",
+                "width": 128,
+                "height": 128
+            }
+        ]
+    },
+    "/images/projects/ihomis-plus-logo.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/ihomis-plus-logo-128x128.webp",
+                "width": 128,
+                "height": 128
+            }
+        ]
+    },
+    "/images/publications/idap.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/idap-208x128.webp",
+                "width": 152,
+                "height": 128
+            }
+        ]
+    },
+    "/images/publications/ictis-thailand.png": {
+        "variants": [
+            {
+                "src": "/images/optimized-logos/ictis-thailand-208x128.webp",
+                "width": 208,
+                "height": 89
+            }
+        ]
+    }
+}

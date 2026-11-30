@@ -103,6 +103,7 @@ class SeoMetadataTest extends TestCase
             'Digital Systems, Data & Consulting Services | Britt Montalvo',
             trim((string) $xpath->evaluate('string(//head/title)')),
         );
+        $this->assertSame(0, $xpath->query('//head/link[@rel="preload" and @as="image"]')->length);
         $this->assertSame(1, $xpath->query('//head/meta[@name="description"]')->length);
         $this->assertSame(
             config('seo.pages./services.description'),
@@ -150,11 +151,17 @@ class SeoMetadataTest extends TestCase
         $response = $this->get('/')->assertOk();
         $xpath = $this->xpathFor($response->getContent());
         $this->assertSame(
-            '/favicon.svg',
+            '/profile-icon.svg',
             $this->attributeValue($xpath, '//head/link[@rel="icon"]', 'href'),
         );
-        $this->assertFileExists(public_path('favicon.svg'));
-        $this->assertGreaterThan(0, filesize(public_path('favicon.svg')));
+        $this->assertFileExists(public_path('profile-icon.svg'));
+        $this->assertGreaterThan(0, filesize(public_path('profile-icon.svg')));
+        $this->assertSame(1, $xpath->query('//head/link[@rel="preload" and @as="image"]')->length);
+        $this->assertSame(
+            data_get($response->viewData('page'), 'props.profile.avatar_url') ?: '/images/profile-avatar.jpg',
+            $this->attributeValue($xpath, '//head/link[@rel="preload" and @as="image"]', 'href'),
+        );
+        $this->assertSame('high', $this->attributeValue($xpath, '//head/link[@rel="preload" and @as="image"]', 'fetchpriority'));
         $schema = json_decode(
             (string) $xpath->query('//head/script[@id="portfolio-structured-data"]')->item(0)?->textContent,
             true,
@@ -179,6 +186,7 @@ class SeoMetadataTest extends TestCase
             $this->attributeValue($xpath, '//head/meta[@name="robots"]', 'content'),
         );
         $this->assertSame(0, $xpath->query('//head/link[@rel="canonical"]')->length);
+        $this->assertSame(0, $xpath->query('//head/link[@rel="preload" and @as="image"]')->length);
         $this->assertSame(0, $xpath->query('//head/script[@type="application/ld+json"]')->length);
     }
 
