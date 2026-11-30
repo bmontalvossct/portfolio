@@ -631,8 +631,8 @@ const visibleBadges = computed(() => props.badges.slice(0, 9));
 
 const heroPortraitSrc = computed(() => {
     return isDark.value
-        ? (props.profile.dark_avatar_url || props.profile.avatar_url || '/images/profile-avatar.jpg')
-        : (props.profile.avatar_url || '/images/profile-avatar.jpg');
+        ? (props.profile.dark_avatar_url || props.profile.avatar_url || '/images/profile-white-outfit.webp')
+        : (props.profile.avatar_url || '/images/profile-white-outfit.webp');
 });
 
 const toolCategoryDefinitions = [
@@ -1383,7 +1383,7 @@ h1 { font-size: clamp(48px, 5.7vw, 76px); font-weight: 400; line-height: 1.04; l
 :global([data-theme='dark'] .hero-external-links a[data-brand='linkedin']:is(:hover, :focus-visible)) { color: #8cc8ff; }
 .hero-external-links a[data-brand='linkedin']:is(:hover, :focus-visible) .profile-link-logo { background: #0a66c2; }
 .hero-portrait { position: relative; min-width: 0; margin: 0; }
-.hero-portrait > img { width: 100%; height: auto; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: center 20%; border-radius: 30px; background: var(--surface-elevated); display: block; }
+.hero-portrait > img { width: 100%; height: auto; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: center 12%; border-radius: 30px; background: var(--surface-elevated); display: block; }
 .portrait-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; border-radius: 30px; opacity: 0; pointer-events: none; }
 .portrait-video.is-active { opacity: 1; }
 .primary-btn, .secondary-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 12px 23px; border-radius: 999px; font-size: 15px; line-height: 1.35; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast); }
@@ -1885,7 +1885,7 @@ input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: var(--
     .hero-bio { font-size: 16px; }
     .hero-actions { margin-top: 26px; }
     .hero-external-links { margin-top: 24px; gap: 22px; }
-    .hero-portrait > img { aspect-ratio: 1.1; object-position: center 25%; border-radius: 22px; }
+    .hero-portrait > img { aspect-ratio: 1.1; object-position: center 12%; border-radius: 22px; }
     .portrait-video { border-radius: 22px; }
     .section-container { padding: 48px 0; scroll-margin-top: 96px; }
     h2 { font-size: 34px; }

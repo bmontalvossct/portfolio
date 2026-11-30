@@ -464,9 +464,7 @@ function retryGuestbookNotification(entry) {
 </script>
 
 <template>
-    <Head title="Portfolio admin">
-        <link v-if="profile.avatar_url" rel="icon" :href="profile.avatar_url">
-    </Head>
+    <Head title="Portfolio admin" />
 
     <div class="admin-shell">
         <header class="admin-header">

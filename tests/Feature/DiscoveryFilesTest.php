@@ -35,6 +35,8 @@ class DiscoveryFilesTest extends TestCase
         $this->assertSame(0, $xpath->query('//s:lastmod|//s:priority|//s:changefreq')->length);
         $this->assertStringNotContainsString('attacker.example', $response->getContent());
         $this->assertGreaterThan(0, $xpath->query('//image:loc')->length);
+        $this->assertStringContainsString('https://brittmontalvo.dev/images/profile-white-outfit.webp', $response->getContent());
+        $this->assertStringNotContainsString('/images/profile-avatar.jpg', $response->getContent());
 
         foreach ($xpath->query('//image:loc') as $image) {
             $path = parse_url($image->textContent, PHP_URL_PATH);

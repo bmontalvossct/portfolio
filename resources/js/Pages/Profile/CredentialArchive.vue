@@ -44,7 +44,7 @@ function imageFailed(item) { failedImages.value.add(item.id); }
         <a class="skip-link" href="#main-content">Skip to content</a>
         <header class="archive-topbar">
             <Link class="archive-brand" href="/" :aria-label="`${profile.display_name} portfolio`">
-                <span class="archive-brand-mark"><img :src="profile.avatar_url || '/images/profile-avatar.jpg'" alt=""></span>
+                <span class="archive-brand-mark"><img :src="profile.avatar_url || '/images/profile-white-outfit.webp'" alt=""></span>
             </Link>
             <nav aria-label="Portfolio navigation">
                 <Link href="/">Portfolio</Link>

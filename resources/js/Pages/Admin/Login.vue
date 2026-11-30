@@ -16,9 +16,7 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Portfolio admin">
-        <link v-if="profile.avatar_url" rel="icon" :href="profile.avatar_url">
-    </Head>
+    <Head title="Portfolio admin" />
 
     <main class="login-shell">
         <section class="login-panel">

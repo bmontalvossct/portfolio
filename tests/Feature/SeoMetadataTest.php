@@ -158,7 +158,7 @@ class SeoMetadataTest extends TestCase
         $this->assertGreaterThan(0, filesize(public_path('profile-icon.svg')));
         $this->assertSame(1, $xpath->query('//head/link[@rel="preload" and @as="image"]')->length);
         $this->assertSame(
-            data_get($response->viewData('page'), 'props.profile.avatar_url') ?: '/images/profile-avatar.jpg',
+            '/images/profile-white-outfit.webp',
             $this->attributeValue($xpath, '//head/link[@rel="preload" and @as="image"]', 'href'),
         );
         $this->assertSame('high', $this->attributeValue($xpath, '//head/link[@rel="preload" and @as="image"]', 'fetchpriority'));
@@ -168,6 +168,17 @@ class SeoMetadataTest extends TestCase
             flags: JSON_THROW_ON_ERROR,
         );
         $types = collect($schema['@graph'])->pluck('@type')->all();
+
+        $person = collect($schema['@graph'])->firstWhere('@type', 'Person');
+        $this->assertSame('https://brittmontalvo.dev/images/profile-white-outfit.webp', $person['image']);
+        $this->assertSame(
+            'https://brittmontalvo.dev/images/profile-white-outfit.webp',
+            $this->attributeValue($xpath, '//head/meta[@property="og:image"]', 'content'),
+        );
+        $this->assertSame(
+            'https://brittmontalvo.dev/images/profile-white-outfit.webp',
+            $this->attributeValue($xpath, '//head/meta[@name="twitter:image"]', 'content'),
+        );
 
         $this->assertContains('WebSite', $types);
         $this->assertContains('ProfilePage', $types);

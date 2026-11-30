@@ -8,7 +8,7 @@
         <link rel="icon" href="/profile-icon.svg" type="image/svg+xml" sizes="any">
         @php($seo = data_get($page ?? [], 'props.seo'))
         @if (request()->is('/') && data_get($page ?? [], 'component') === 'Profile/Show')
-        <link rel="preload" as="image" href="{{ data_get($page, 'props.profile.avatar_url') ?: '/images/profile-avatar.jpg' }}" fetchpriority="high">
+        <link rel="preload" as="image" href="{{ data_get($page, 'props.profile.avatar_url') ?: '/images/profile-white-outfit.webp' }}" fetchpriority="high">
         @endif
 
         @if ($seo)

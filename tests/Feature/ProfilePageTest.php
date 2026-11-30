@@ -28,6 +28,7 @@ class ProfilePageTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Profile/Show')
+                ->where('profile.avatar_url', '/images/profile-white-outfit.webp')
                 ->where('profile.display_name', 'Britt Kristoff B. Montalvo, MSIT')
                 ->where('profile.headline', 'Registered Cybersecurity Professional (DICT Intermediate Level 2) | Systems Analyst, Researcher, & Developer')
                 ->where('profile.github_username', 'bmontalvossct')
@@ -359,7 +360,7 @@ class ProfilePageTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Profile/CredentialArchive')
-                ->where('profile.avatar_url', '/images/profile-avatar.jpg')
+                ->where('profile.avatar_url', '/images/profile-white-outfit.webp')
                 ->where('archiveType', 'certificates')
                 ->where('alternate.url', '/badges')
                 ->has('items', 51)
