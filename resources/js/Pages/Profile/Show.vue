@@ -116,6 +116,7 @@ const workBookHeight = ref(0);
 let workMeasureObserver = null;
 let workMeasureFrame = null;
 let workBookDisposed = false;
+const workSpreadHeights = new Map();
 const selectedBadge = ref(null);
 const selectedDesign = ref(null);
 const designIndex = ref(0);
@@ -582,21 +583,39 @@ function scheduleWorkBookMeasure() {
     if (workBookDisposed || workMeasureFrame !== null) return;
     workMeasureFrame = requestAnimationFrame(() => {
         workMeasureFrame = null;
-        const spreads = workMeasurements.value?.children;
-        if (!spreads?.length) return;
-        const height = Math.ceil(Math.max(...Array.from(spreads, (spread) => spread.getBoundingClientRect().height))) + 2;
-        if (height > 2 && height !== workBookHeight.value) workBookHeight.value = height;
+        if (workBookDisposed) return;
+        // Commit sizes supplied by the observer without triggering another layout read.
+        const tallest = Math.max(0, ...workSpreadHeights.values());
+        const height = tallest > 0 ? Math.ceil(tallest) + 2 : 0;
+        if (height !== workBookHeight.value) workBookHeight.value = height;
     });
 }
 
 function observeWorkBookMeasurements() {
     workMeasureObserver?.disconnect();
+    workMeasureObserver = null;
+    if (workMeasureFrame !== null) cancelAnimationFrame(workMeasureFrame);
+    workMeasureFrame = null;
+    workSpreadHeights.clear();
     const measurements = workMeasurements.value;
-    if (!measurements) return;
-    workMeasureObserver = new ResizeObserver(scheduleWorkBookMeasure);
-    workMeasureObserver.observe(measurements);
-    Array.from(measurements.children).forEach((spread) => workMeasureObserver.observe(spread));
-    scheduleWorkBookMeasure();
+    if (!measurements || typeof ResizeObserver === 'undefined') {
+        workBookHeight.value = 0;
+        return;
+    }
+    workMeasureObserver = new ResizeObserver((entries, observer) => {
+        if (workBookDisposed || observer !== workMeasureObserver) return;
+        for (const entry of entries) {
+            if (!workSpreadHeights.has(entry.target) || entry.target.parentElement !== workMeasurements.value) continue;
+            const borderBox = entry.borderBoxSize?.[0] ?? entry.borderBoxSize;
+            const height = borderBox?.blockSize ?? entry.contentRect.height;
+            if (Number.isFinite(height)) workSpreadHeights.set(entry.target, height);
+        }
+        scheduleWorkBookMeasure();
+    });
+    for (const spread of measurements.children) {
+        workSpreadHeights.set(spread, 0);
+        workMeasureObserver.observe(spread);
+    }
 }
 
 watch(() => props.publishedWorks, async () => {
@@ -604,19 +623,15 @@ watch(() => props.publishedWorks, async () => {
     if (!workBookDisposed) observeWorkBookMeasurements();
 }, { deep: true });
 
-onMounted(() => {
-    observeWorkBookMeasurements();
-    document.fonts?.ready.then(scheduleWorkBookMeasure);
-    document.fonts?.addEventListener('loadingdone', scheduleWorkBookMeasure);
-    window.addEventListener('resize', scheduleWorkBookMeasure);
-});
+onMounted(observeWorkBookMeasurements);
 
 onBeforeUnmount(() => {
     workBookDisposed = true;
     workMeasureObserver?.disconnect();
     if (workMeasureFrame !== null) cancelAnimationFrame(workMeasureFrame);
-    document.fonts?.removeEventListener('loadingdone', scheduleWorkBookMeasure);
-    window.removeEventListener('resize', scheduleWorkBookMeasure);
+    workMeasureObserver = null;
+    workMeasureFrame = null;
+    workSpreadHeights.clear();
 });
 
 const visibleBadges = computed(() => props.badges.slice(0, 9));
@@ -1149,11 +1164,11 @@ onBeforeUnmount(() => {
                 <div class="publication-controls"><label for="publication-search">Find a publication<input id="publication-search" v-model="publicationSearch" type="search" placeholder="Search by title or topic"></label><div class="filter-tabs" role="group" aria-label="Filter publications"><button v-for="type in workTypes" :key="type.key" type="button" :aria-pressed="activeWorkType === type.key" @click="activeWorkType = type.key">{{ type.label }}</button></div></div>
                 <div v-if="publishedWorks.length" class="research-book" aria-label="Research and publication pages" :style="workBookHeight ? { '--research-book-height': `${workBookHeight}px` } : null">
                     <div ref="workMeasurements" class="research-measurements" aria-hidden="true" inert>
-                        <PublicationSpread v-for="work in publishedWorks" :key="work.id" :work="work" @media-load="scheduleWorkBookMeasure" />
+                        <PublicationSpread v-for="work in publishedWorks" :key="work.id" :work="work" />
                     </div>
                     <div v-if="currentWork" :key="workBookRevision" class="research-book-viewport" :class="{ 'is-measured': workBookHeight > 0 }" :aria-busy="workTurning">
                     <Transition :name="workTurnDirection > 0 ? 'book-next' : workTurnDirection < 0 ? 'book-previous' : 'book-reset'" :duration="workTurnDirection && !reducedMotion ? 560 : 0" @before-leave="retireWorkPage" @after-enter="workTurning = false" @enter-cancelled="workTurning = false">
-                        <PublicationSpread :key="currentWork.id" :work="currentWork" @media-load="scheduleWorkBookMeasure" />
+                        <PublicationSpread :key="currentWork.id" :work="currentWork" />
                     </Transition>
                     </div>
                     <div v-if="currentWork" class="research-navigation" aria-label="Publication navigation">
