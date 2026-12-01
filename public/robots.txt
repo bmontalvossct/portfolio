@@ -7,6 +7,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -17,6 +18,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -27,6 +29,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -37,6 +40,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -47,6 +51,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -57,6 +62,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -67,6 +73,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -77,6 +84,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -87,6 +95,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -97,6 +106,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -107,6 +117,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry
@@ -117,6 +128,7 @@ Disallow: /admin
 Disallow: /up
 Disallow: /viewer-presence
 Disallow: /visitor-connection
+Disallow: /github-activity
 Disallow: /media/thumbnail
 Disallow: /guestbook
 Disallow: /inquiry

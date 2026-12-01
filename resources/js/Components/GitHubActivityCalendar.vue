@@ -1,7 +1,10 @@
 <script setup>
 import { computed } from 'vue';
 
-const props = defineProps({ activity: { type: Object, default: null } });
+const props = defineProps({
+    activity: { type: Object, default: null },
+    loading: { type: Boolean, default: false },
+});
 const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 const monthFormatter = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
 
@@ -39,7 +42,7 @@ const totalLabel = computed(() => props.activity?.total?.toLocaleString());
         </div>
         <div class="github-legend" aria-hidden="true"><span>Less</span><i v-for="level in 5" :key="level" class="github-day" :class="`github-level-${level - 1}`"></i><span>More</span></div>
     </template>
-    <p v-else class="github-unavailable">GitHub activity is currently unavailable.</p>
+    <p v-else class="github-unavailable" role="status">{{ loading ? 'Updating GitHub activity…' : 'GitHub activity is currently unavailable.' }}</p>
 </template>
 
 <style scoped>

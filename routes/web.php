@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminDataSyncController;
 use App\Http\Controllers\Admin\AdminPortfolioController;
 use App\Http\Controllers\AgentDiscoveryController;
 use App\Http\Controllers\CredentialArchiveController;
+use App\Http\Controllers\GitHubActivityController;
 use App\Http\Controllers\GuestbookController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PortfolioThumbnailController;
@@ -26,6 +27,10 @@ Route::get('/visitor-connection', VisitorConnectionController::class)
     ->name('visitor-connection');
 
 Route::get('/', ProfileController::class)->name('profile.show');
+Route::get('/github-activity', GitHubActivityController::class)
+    ->withoutMiddleware(HandleInertiaRequests::class)
+    ->middleware(['throttle:20,1', AddNoIndexHeader::class])
+    ->name('github-activity');
 Route::get('/services', ServicesController::class)->name('services.index');
 Route::get('/badges', [CredentialArchiveController::class, 'badges'])->name('badges.index');
 Route::get('/certifications', [CredentialArchiveController::class, 'certificates'])->name('certifications.index');

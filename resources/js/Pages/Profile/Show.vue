@@ -1,8 +1,7 @@
 <script setup>
 import { Link, useForm } from '@inertiajs/vue3';
 import { ArrowUpRight, Award, BarChart3, Bot, BriefcaseBusiness, Code2, Copy, Database, HeartPulse, Layout, Menu, Moon, Network, Palette, ShieldCheck, Store, Sun, GitBranch, Wrench, X } from '@lucide/vue';
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import gsap from 'gsap';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import SeoHead from '../../Components/SeoHead.vue';
 import PublicationSpread from '../../Components/PublicationSpread.vue';
 import CreativeFlipbook from '../../Components/CreativeFlipbook.vue';
@@ -19,6 +18,7 @@ const props = defineProps({
     certificates: { type: Array, default: () => [] },
     education: { type: Array, default: () => [] },
     githubActivity: { type: Object, default: null },
+    githubNeedsRefresh: { type: Boolean, default: false },
     portfolioTools: { type: Array, default: () => [] },
     projects: { type: Array, default: () => [] },
     visitStats: { type: Object, default: null },
@@ -27,7 +27,61 @@ const props = defineProps({
     flash: { type: Object, default: () => ({}) },
 });
 
-const githubProfileUrl = computed(() => props.githubActivity?.profile_url || props.profile.external_links?.find((link) => link.label?.toLowerCase() === 'github')?.url);
+const currentGithubActivity = shallowRef(props.githubActivity);
+const githubActivityLoading = ref(false);
+let githubActivityRequest = null;
+let githubActivityDisposed = false;
+let githubRefreshAttempted = false;
+let githubSectionVisible = false;
+let githubFallbackTimer = null;
+
+function hasUsableGithubActivity(activity) {
+    return activity && ['github', 'snapshot'].includes(activity.source) && Array.isArray(activity.weeks) && activity.weeks.length > 0;
+}
+
+function cancelGithubActivityRequest() {
+    githubActivityRequest?.abort();
+    githubActivityRequest = null;
+    githubActivityLoading.value = false;
+}
+
+async function refreshGithubActivity() {
+    if (githubActivityDisposed || !githubSectionVisible || !props.githubNeedsRefresh || githubRefreshAttempted) return;
+    githubRefreshAttempted = true;
+    const request = new AbortController();
+    githubActivityRequest = request;
+    githubActivityLoading.value = true;
+    try {
+        const response = await fetch('/github-activity', {
+            headers: { Accept: 'application/json' },
+            credentials: 'same-origin',
+            signal: request.signal,
+        });
+        if (!response.ok) return;
+        const { githubActivity } = await response.json();
+        if (request.signal.aborted || githubActivityRequest !== request) return;
+        // Keep a useful cached calendar when refresh returns only a fallback.
+        if (hasUsableGithubActivity(githubActivity) && (githubActivity.source === 'github' || !hasUsableGithubActivity(currentGithubActivity.value))) {
+            currentGithubActivity.value = githubActivity;
+        }
+    } catch {
+        // A failed or cancelled refresh leaves the existing public activity visible.
+    } finally {
+        if (githubActivityRequest === request) {
+            githubActivityRequest = null;
+            githubActivityLoading.value = false;
+        }
+    }
+}
+
+watch(() => [props.githubActivity, props.githubNeedsRefresh], ([activity], [previousActivity]) => {
+    cancelGithubActivityRequest();
+    githubRefreshAttempted = false;
+    if (activity !== previousActivity && (hasUsableGithubActivity(activity) || !hasUsableGithubActivity(currentGithubActivity.value))) currentGithubActivity.value = activity;
+    void refreshGithubActivity();
+});
+
+const githubProfileUrl = computed(() => currentGithubActivity.value?.profile_url || props.profile.external_links?.find((link) => link.label?.toLowerCase() === 'github')?.url);
 const linkedinProfileUrl = computed(() => props.profile.external_links?.find((link) => link.label?.toLowerCase() === 'linkedin')?.url);
 const collaborationMessage = 'Hello Britt,\n\nI would like to discuss a potential collaboration.\n\nBest regards,';
 const copyEmailStatus = ref('');
@@ -798,7 +852,6 @@ let returnFocus = null;
 let previousOverflow = '';
 let systemThemeQuery;
 let reducedMotionQuery;
-let introContext;
 
 function applyTheme() {
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -883,9 +936,6 @@ watch(dialogOpen, async (open) => {
 });
 
 function onMotionChange() {
-    // Reverting immediately restores readable content if the preference changes mid-intro.
-    introContext?.revert();
-    introContext = null;
     reducedMotion.value = reducedMotionQuery.matches;
     if (reducedMotion.value) {
         clearInterval(networkTimer);
@@ -918,6 +968,10 @@ onMounted(() => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
                 entry.target.classList.add('section-arrived');
+                if (entry.target.id === 'github-activity') {
+                    githubSectionVisible = true;
+                    void refreshGithubActivity();
+                }
                 sectionObserver.unobserve(entry.target);
             }
         }, { threshold: 0.05 });
@@ -932,13 +986,12 @@ onMounted(() => {
     } else {
         portraitVisible.value = true;
         carouselVisible.value = true;
+        githubFallbackTimer = setTimeout(() => {
+            githubSectionVisible = true;
+            void refreshGithubActivity();
+        }, 0);
     }
     applyTheme();
-    if (!reducedMotionQuery.matches) {
-        introContext = gsap.context(() => {
-            gsap.from('.hero-intro', { y: 12, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all' });
-        }, pageRoot.value);
-    }
 });
 
 watch(theme, (value) => {
@@ -947,6 +1000,7 @@ watch(theme, (value) => {
 });
 
 onBeforeUnmount(() => {
+    githubActivityDisposed = true;
     clearTimeout(dataDelay);
     clearTimeout(extraDelays.health);
     clearTimeout(extraDelays.ai);
@@ -959,7 +1013,8 @@ onBeforeUnmount(() => {
     clearTimeout(connectionDelay);
     clearInterval(connectionTimer);
     connectionRequest?.abort();
-    introContext?.revert();
+    clearTimeout(githubFallbackTimer);
+    cancelGithubActivityRequest();
     pausePortrait();
     portraitObserver?.disconnect();
     carouselObserver?.disconnect();
@@ -1182,7 +1237,7 @@ onBeforeUnmount(() => {
 
             <section id="github-activity" class="section-container" aria-labelledby="github-activity-heading">
                 <div class="github-heading"><div><h2 id="github-activity-heading">GitHub activity.</h2><p>Public contributions over time.</p></div><a v-if="githubProfileUrl" :href="githubProfileUrl" class="text-link" target="_blank" rel="noopener noreferrer"><span class="profile-link-logo" :style="{ maskImage: `url(${getIconifyLogoUrl('GitHub')})` }" aria-hidden="true"></span>View GitHub profile <ArrowUpRight :size="16" aria-hidden="true" /></a></div>
-                <GitHubActivityCalendar :activity="githubActivity" />
+                <GitHubActivityCalendar :activity="currentGithubActivity" :loading="githubActivityLoading" />
             </section>
 
             <section id="experience" class="section-container" aria-labelledby="experience-heading">
@@ -1365,6 +1420,10 @@ onBeforeUnmount(() => {
 .folio-main { max-width: 1240px; padding: 0 48px; margin: 0 auto; }
 .hero-section { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 7%; padding: 88px 0 96px; }
 .hero-intro { min-width: 0; container-type: inline-size; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-intro { animation: hero-settle 500ms cubic-bezier(0.2, 0, 0, 1); }
+}
+@keyframes hero-settle { from { transform: translateY(12px); } to { transform: translateY(0); } }
 h1 { font-size: clamp(48px, 5.7vw, 76px); font-weight: 400; line-height: 1.04; letter-spacing: -.055em; margin: 0 0 26px; text-wrap: balance; }
 .hero-role { max-width: 100%; margin-bottom: 24px; font-size: clamp(12px, 3.9cqw, 18px); font-style: italic; line-height: 1.4; letter-spacing: -.05em; white-space: nowrap; }
 .hero-bio { font-size: 17px; line-height: 1.65; color: var(--profile-500); max-width: 510px; text-align: justify; text-align-last: left; }

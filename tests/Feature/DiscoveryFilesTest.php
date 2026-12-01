@@ -159,7 +159,7 @@ class DiscoveryFilesTest extends TestCase
             foreach (['/', '/services', '/badges', '/certifications', '/llms.txt', '/sitemap.xml', '/images/profile-avatar.jpg'] as $path) {
                 $this->assertTrue($this->robotsAllows($robots, $agent, $path), "{$agent} should crawl {$path}");
             }
-            foreach (['/admin', '/up', '/viewer-presence', '/visitor-connection', '/media/thumbnail', '/guestbook', '/inquiry'] as $path) {
+            foreach (['/admin', '/up', '/viewer-presence', '/visitor-connection', '/github-activity', '/media/thumbnail', '/guestbook', '/inquiry'] as $path) {
                 foreach ([$path, $path.'/nested', $path.'?source=bot'] as $request) {
                     $this->assertFalse($this->robotsAllows($robots, $agent, $request), "{$agent} should skip {$request}");
                 }

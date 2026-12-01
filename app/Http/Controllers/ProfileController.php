@@ -32,9 +32,7 @@ class ProfileController extends Controller
 
         $portfolioTools = collect($content->get('portfolioTools'));
 
-        $githubActivity = app()->runningUnitTests()
-            ? null
-            : $github->forUser($profile?->github_username);
+        $githubActivity = $github->cachedForUser($profile?->github_username);
 
         return Inertia::render('Profile/Show', [
             'profile' => [
@@ -62,6 +60,7 @@ class ProfileController extends Controller
             'certificates' => $certificates,
             'education' => $education,
             'githubActivity' => $githubActivity,
+            'githubNeedsRefresh' => $githubActivity !== null && ($githubActivity['source'] ?? null) !== 'github',
             'projects' => $projects,
             'portfolioTools' => $portfolioTools,
             'publishedWorks' => $publishedWorks,
@@ -69,5 +68,4 @@ class ProfileController extends Controller
             'visitStats' => $pageViews->recordAndStats($request),
         ]);
     }
-
 }

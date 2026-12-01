@@ -11,6 +11,16 @@ use Throwable;
 
 class GitHubContributionService
 {
+    /** Read published activity without putting an external request on the homepage path. */
+    public function cachedForUser(?string $username): ?array
+    {
+        if (! $this->validUsername($username)) {
+            return null;
+        }
+
+        return Cache::get($this->cacheKey($username)) ?? $this->fallback($username);
+    }
+
     public function forUser(?string $username): ?array
     {
         if (! $this->validUsername($username)) {
